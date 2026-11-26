@@ -24,6 +24,8 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ customCrumbs }) => {
     'interior-design': 'Interior Design',
     contact: 'Contact Us',
     'free-consultation': 'Free Consultation',
+    careers: 'Careers & Verification',
+    'verify-offer': 'Offer Verification',
   };
 
   return (

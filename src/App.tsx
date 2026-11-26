@@ -14,6 +14,7 @@ const ExtensionsServicePage = lazy(() => import('./pages/ExtensionsServicePage.t
 const InteriorDesignServicePage = lazy(() => import('./pages/InteriorDesignServicePage.tsx').then((m) => ({ default: m.InteriorDesignServicePage })));
 const ContactPage = lazy(() => import('./pages/ContactPage.tsx').then((m) => ({ default: m.ContactPage })));
 const FreeConsultationPage = lazy(() => import('./pages/FreeConsultationPage.tsx').then((m) => ({ default: m.FreeConsultationPage })));
+const CareersPage = lazy(() => import('./pages/CareersPage.tsx').then((m) => ({ default: m.CareersPage })));
 
 export default function App() {
   return (
@@ -37,6 +38,8 @@ export default function App() {
 
           <Route path="contact" element={<ContactPage />} />
           <Route path="free-consultation" element={<FreeConsultationPage />} />
+          <Route path="careers" element={<CareersPage />} />
+          <Route path="verify-offer" element={<CareersPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

@@ -141,6 +141,18 @@ export const Navbar: React.FC = () => {
             </div>
 
             <NavLink
+              to="/careers"
+              className={({ isActive }) =>
+                `transition-colors whitespace-nowrap py-1 relative ${isActive
+                  ? 'text-[#1558C9] font-bold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#1558C9]'
+                  : 'hover:text-[#1558C9]'
+                }`
+              }
+            >
+              Careers
+            </NavLink>
+
+            <NavLink
               to="/contact"
               className={({ isActive }) =>
                 `transition-colors whitespace-nowrap py-1 relative ${isActive
@@ -235,6 +247,14 @@ export const Navbar: React.FC = () => {
                 ))}
               </div>
             </div>
+
+            <Link
+              to="/careers"
+              className={`text-left py-2 text-base font-medium border-b border-[#030407]/10 ${location.pathname === '/careers' ? 'text-[#1558C9] font-bold' : 'text-[#111214]'
+                }`}
+            >
+              Careers & Verification
+            </Link>
 
             <Link
               to="/contact"

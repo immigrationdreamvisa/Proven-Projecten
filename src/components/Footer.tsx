@@ -71,6 +71,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
                 </Link>
               </li>
               <li>
+                <Link to="/careers" className="hover:text-[#D4FF24] transition-colors">
+                  Careers & Jobs
+                </Link>
+              </li>
+              <li>
+                <Link to="/verify-offer" className="hover:text-[#D4FF24] transition-colors">
+                  Verify Offer Letter
+                </Link>
+              </li>
+              <li>
                 <Link to="/free-consultation" className="hover:text-[#D4FF24] transition-colors">
                   Get a Free Quote
                 </Link>
