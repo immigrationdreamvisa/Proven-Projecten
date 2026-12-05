@@ -6,7 +6,6 @@ import {
   FileText,
   FileCheck,
   Download,
-  ExternalLink,
   Building2,
   Mail,
   Phone,
@@ -69,7 +68,7 @@ export interface OfferLetterVerificationProps {
 }
 
 const DEFAULT_COMPANY_ID = '6b0814aad616ffec9c0c1a86';
-const API_BASE_URL = 'https://offer-letter-app-one.vercel.app/api/v1/public/offers';
+const API_BASE_URL = 'https://offer-letter-app.onrender.com/api/v1/public/offers';
 
 export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = ({
   defaultCompanyId = DEFAULT_COMPANY_ID,
@@ -96,8 +95,8 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
   }, [initialReference]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // Automatically convert to uppercase and strip leading/trailing spaces for display or typing
-    const cleanValue = e.target.value.toUpperCase();
+    // Automatically convert to uppercase and trim spaces
+    const cleanValue = e.target.value.trim().toUpperCase();
     setReferenceInput(cleanValue);
     if (error) setError(null);
   };
@@ -193,13 +192,6 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
     ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif', 'avif'].includes(fileFormat) ||
     ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif'].some((ext) => cleanUrl.endsWith(ext));
 
-  const formatFileSize = (bytes?: number) => {
-    if (!bytes || bytes <= 0) return null;
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-  };
-
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return 'N/A';
     try {
@@ -219,27 +211,27 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
     const s = (status || 'Approved').toLowerCase();
     if (s.includes('approv') || s.includes('accept') || s.includes('valid')) {
       return {
-        bg: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800',
+        bg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
         dot: 'bg-emerald-500',
         label: status || 'Approved'
       };
     }
     if (s.includes('sent') || s.includes('pend') || s.includes('issue')) {
       return {
-        bg: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-400 dark:border-blue-800',
+        bg: 'bg-blue-50 text-blue-700 border-blue-200',
         dot: 'bg-blue-500',
         label: status || 'Sent'
       };
     }
     if (s.includes('draft')) {
       return {
-        bg: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800',
+        bg: 'bg-amber-50 text-amber-700 border-amber-200',
         dot: 'bg-amber-500',
         label: status || 'Draft'
       };
     }
     return {
-      bg: 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700',
+      bg: 'bg-slate-50 text-slate-700 border-slate-200',
       dot: 'bg-slate-500',
       label: status || 'Active'
     };
@@ -487,8 +479,8 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                   </div>
                 </div>
 
-                {/* Company & Candidate Details Grid */}
-                <div className="pt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+                {/* Company Details */}
+                <div className="pt-6 text-sm">
                   {/* Issuing Organisation */}
                   <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-100 space-y-2">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -515,92 +507,13 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                       </div>
                     )}
                   </div>
-
-                  {/* Document Attributes */}
-                  <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-100 space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                      <FileText className="w-4 h-4 text-[#1558C9]" />
-                      <span>File Attributes</span>
-                    </div>
-                    <div className="font-semibold text-slate-900 truncate" title={result.file?.originalName || 'Official Document'}>
-                      {result.file?.originalName || 'Offer_Letter.pdf'}
-                    </div>
-                    <div className="flex items-center gap-2 text-xs text-slate-600 font-mono">
-                      <span className="uppercase px-1.5 py-0.5 rounded bg-slate-200/80 font-bold text-[10px]">
-                        {result.file?.format || (isPdf ? 'PDF' : isImage ? 'IMAGE' : 'DOC')}
-                      </span>
-                      {result.file?.size ? (
-                        <span>{formatFileSize(result.file.size)}</span>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  {/* Verification Integrity Note */}
-                  <div className="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100/80 space-y-2 md:col-span-2 lg:col-span-1">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700">
-                      <ShieldCheck className="w-4 h-4 text-[#1558C9]" />
-                      <span>Security & Integrity</span>
-                    </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      This record is cryptographically timestamped and matched against the employer registry database.
-                    </p>
-                    <div className="text-[11px] font-mono text-slate-500 truncate" title={result._id || 'Verified'}>
-                      ID: {result._id ? `${result._id.substring(0, 16)}...` : 'N/A'}
-                    </div>
-                  </div>
                 </div>
               </div>
 
-              {/* 4. Document Viewer & Preview Section */}
+
               {fileUrl ? (
                 <div className="rounded-2xl border border-slate-200/90 bg-white shadow-sm overflow-hidden">
                   {/* Viewer Toolbar */}
-                  <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-white border border-slate-200 text-[#1558C9] shadow-xs">
-                        {isPdf ? (
-                          <FileText className="w-5 h-5" />
-                        ) : (
-                          <FileCheck className="w-5 h-5" />
-                        )}
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                          <span>Official Document Preview</span>
-                          <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">
-                            {isPdf ? 'PDF Embedded' : isImage ? 'Image Preview' : 'Document'}
-                          </span>
-                        </h4>
-                        <p className="text-xs text-slate-500 truncate max-w-sm sm:max-w-md">
-                          {result.file?.originalName || 'Official_Offer_Letter'}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Action Buttons: Open & Download */}
-                    <div className="flex items-center gap-2.5">
-                      <a
-                        href={fileUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 shadow-xs transition-colors"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Open in New Tab</span>
-                      </a>
-
-                      <a
-                        href={fileUrl}
-                        download={result.file?.originalName || 'Offer_Letter'}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#1558C9] hover:bg-[#0f439c] shadow-xs transition-colors"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Download Document</span>
-                      </a>
-                    </div>
-                  </div>
 
                   {/* Viewer Canvas */}
                   <div className="p-4 sm:p-6 bg-slate-100/60 min-h-[450px] flex items-center justify-center">
@@ -610,7 +523,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                         <iframe
                           src={fileUrl}
                           title="Official Offer Letter Document"
-                          className="w-full h-[650px] rounded-xl border border-slate-300 bg-white shadow-sm"
+                          className="w-full h-[600px] rounded-xl border border-slate-300 bg-white shadow-sm"
                           onError={() => setIframeError(true)}
                         />
                         <div className="mt-3 text-center text-xs text-slate-500">
@@ -632,8 +545,8 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                       <div className="w-full text-center space-y-3">
                         <img
                           src={fileUrl}
-                          alt={result.file?.originalName || 'Offer Letter Document'}
-                          className="max-h-[650px] object-contain mx-auto rounded-xl shadow-md border border-slate-200 bg-white"
+                          alt="Offer Document"
+                          className="max-h-[600px] object-contain mx-auto rounded-xl shadow border border-slate-200 bg-white"
                           loading="lazy"
                         />
                         <p className="text-xs text-slate-500">

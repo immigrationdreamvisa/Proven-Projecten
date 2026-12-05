@@ -251,7 +251,7 @@ export const CareersPage: React.FC = () => {
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#030407] hover:bg-[#1558C9] transition-all rounded-md shadow-sm"
               >
                 <ShieldCheck className="w-4 h-4 text-[#D4FF24]" />
-                <span>Verify Offer Letter</span>
+
               </a>
             </motion.div>
           </div>
@@ -341,11 +341,10 @@ export const CareersPage: React.FC = () => {
               return (
                 <div
                   key={job.id}
-                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isExpanded
-                      ? 'border-[#1558C9] bg-white shadow-lg ring-1 ring-[#1558C9]/20'
-                      : 'border-slate-200 bg-slate-50/50 hover:bg-white hover:border-slate-300 shadow-xs'
-                  }`}
+                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${isExpanded
+                    ? 'border-[#1558C9] bg-white shadow-lg ring-1 ring-[#1558C9]/20'
+                    : 'border-slate-200 bg-slate-50/50 hover:bg-white hover:border-slate-300 shadow-xs'
+                    }`}
                 >
                   {/* Job Card Header */}
                   <div
